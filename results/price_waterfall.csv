@@ -1,0 +1,5 @@
+segment,deals,list_arr_millions,discount_millions,net_arr_millions,price_realization
+All deals,3000,181.66,33.12,148.53,0.818
+Large,474,79.62,17.07,62.54,0.786
+Mid,1022,63.71,9.49,54.21,0.851
+Small,1504,38.33,6.55,31.78,0.829
