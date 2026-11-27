@@ -1,6 +1,38 @@
 # Pricing and Discount Analysis: Where Is Our Price Leaking, and How Should We Package to Fix It?
 
-An analysis of 3,000 new deals at Tidewell, a fictional care operations platform for long-term care facilities, priced per licensed bed with four optional add-ons. It follows price from list to net, finds where discounting leaks revenue, tests whether discounts buy customers who stay, and sizes three fixes: a deal desk for quarter-end deals, discount approvals, and a bundle for core-only accounts.
+**In one line:** discounts gave away 18% of list price without helping customers stay, and three fixes are worth $3.9M to $7.3M a year.
+
+Tidewell, a fictional software company for long-term care homes, keeps only 82% of its list price after discounts: $33M given away in a year of new deals. Sales says discounts are needed to win and keep customers. I looked at 3,000 made-up deals to answer: **is that true, where is the discount going, and how do we get it back?**
+
+## What I found
+
+- **Discounts don't keep customers.** Customers with bigger discounts renewed at about the same rate
+- **The end of the quarter costs money.** Deals closed in the last two weeks keep 77% of list price, against 83% for the rest
+- **A fifth of salespeople give most of the extra discount,** about 8 points more on similar deals, with no better renewals
+- **Bundles are the growth lever.** Customers with two or more add-ons renew at 92%, against 85% for the basic product alone
+
+![Three fixes are worth $3.9M to $7.3M a year in ARR](charts/04_levers.png)
+
+**How to read it:** each line runs from the low to the high estimate for one fix, with the dot in the middle.
+
+![Deals closed in a quarter's last two weeks keep 77% of list price, against 83%](charts/01_quarter_end_realization.png)
+
+## What I'd do
+
+1. Require approval for discounts above a set level, starting with the salespeople who discount most
+2. Review end-of-quarter deals before they're signed
+3. Launch a mid-tier bundle for customers who buy only the basic product
+
+## Words used here
+
+- **List price:** the published price before any discount
+- **ARR (annual recurring revenue):** what customers pay per year
+- **Add-on:** an optional extra product sold with the main one
+
+<details>
+<summary><b>The full analysis: method, detail and how to run it</b> (for technical readers)</summary>
+
+## Tools and data
 
 Built in **DuckDB SQL**, with Python for the data generation, regression, bootstrap, scenarios and charts.
 
@@ -19,13 +51,9 @@ Tidewell books 81.8% of its list price: discounts gave away **$33.12M of $181.66
 
 ## Charts
 
-![Deals closed in a quarter's last two weeks keep 77% of list price, against 83%](charts/01_quarter_end_realization.png)
-
 ![A fifth of reps discount 8 points more, with no better renewal](charts/02_rep_discounting.png)
 
 ![Accounts with two or more add-ons renew at 92%, against 85% for core only](charts/03_renewal_by_addons.png)
-
-![Three fixes are worth $3.9M to $7.3M a year in ARR](charts/04_levers.png)
 
 ## What it's worth
 
@@ -74,3 +102,5 @@ pytest tests
 | `tests/` | Reproducibility and result checks |
 
 All companies, deals and figures are fictional. The data is synthetic.
+
+</details>
