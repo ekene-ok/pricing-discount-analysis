@@ -63,6 +63,7 @@ def main():
         ax.text(a_ - 0.05, y, f"${a_:.1f}M", ha="right", va="center", fontsize=bs.VALUE, color=bs.INK)
         ax.text(b_ + 0.05, y, f"${b_:.1f}M", ha="left", va="center", fontsize=bs.VALUE, color=bs.INK)
     bs.credit(fig, SRC)
+    bs.note(ax, mid[0], 2.42, "dot: middle of the low and high case", ha="center", va="bottom")
     bs.save(fig, OUT / "04_levers.png")
     print("charts saved")
 

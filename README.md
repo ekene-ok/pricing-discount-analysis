@@ -11,11 +11,17 @@ Tidewell, a fictional software company for long-term care homes, keeps only 82% 
 - **A fifth of salespeople give most of the extra discount,** about 8 points more on similar deals, with no better renewals
 - **Bundles are the growth lever.** Customers with two or more add-ons renew at 92%, against 85% for the basic product alone
 
-![Three fixes are worth $3.9M to $7.3M a year in ARR](charts/04_levers.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/04_levers_dark.png">
+  <img alt="Three fixes are worth $3.9M to $7.3M a year in ARR" src="charts/04_levers.png">
+</picture>
 
 **How to read it:** each line runs from the low to the high estimate for one fix, with the dot in the middle.
 
-![Deals closed in a quarter's last two weeks keep 77% of list price, against 83%](charts/01_quarter_end_realization.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/01_quarter_end_realization_dark.png">
+  <img alt="Deals closed in a quarter's last two weeks keep 77% of list price, against 83%" src="charts/01_quarter_end_realization.png">
+</picture>
 
 ## What I'd do
 
@@ -51,9 +57,15 @@ Tidewell books 81.8% of its list price: discounts gave away **$33.12M of $181.66
 
 ## Charts
 
-![A fifth of reps discount 8 points more, with no better renewal](charts/02_rep_discounting.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/02_rep_discounting_dark.png">
+  <img alt="A fifth of reps discount 8 points more, with no better renewal" src="charts/02_rep_discounting.png">
+</picture>
 
-![Accounts with two or more add-ons renew at 92%, against 85% for core only](charts/03_renewal_by_addons.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/03_renewal_by_addons_dark.png">
+  <img alt="Accounts with two or more add-ons renew at 92%, against 85% for core only" src="charts/03_renewal_by_addons.png">
+</picture>
 
 ## What it's worth
 
