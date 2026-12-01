@@ -10,14 +10,20 @@ Planted effects the analysis has to find from the data alone:
   3. Discount depth has no effect on renewal
   4. Accounts with two or more add-ons renew more often than core-only accounts
   5. The newest add-on (AI documentation) has the lowest attach rate
+  6. Deals lost along the way (data/lost_deals.csv): win rate rises with discount, steeply when a competitor
+     is in the deal (35% of deals) and barely otherwise. Planted win probability:
+     logit = 0.6 + slope x (discount - 15), slope 0.06 a point in competitive deals and 0.015 otherwise.
+     Lost deals are drawn alongside each won deal so that won and lost together follow that curve.
 
 A hidden file (data/_truth.csv) marks the heavy-discounting reps. Only the tests read it.
+The lost deals use a separate random stream, so adding them left the won deals exactly as before.
 """
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
 SEED = 20261126
+WIN_BASE, SLOPE_COMPETITIVE, SLOPE_OTHER, COMPETITIVE_SHARE = 0.6, 0.06, 0.015, 0.35
 N = 3_000
 OUT = Path(__file__).resolve().parents[1] / "data"
 CORE = 40.0
@@ -77,10 +83,21 @@ def main():
     lines = pd.concat(lines).sort_values(["deal_id", "product"])
     renewals = pd.DataFrame({"deal_id": deals.deal_id, "renewed_at_12_months": renewed})
 
+    # Lost deals: a separate random stream so the won deals above are unchanged
+    rng2 = np.random.default_rng(SEED + 1)
+    deals["competitive"] = rng2.random(N) < COMPETITIVE_SHARE
+    slope = np.where(deals.competitive, SLOPE_COMPETITIVE, SLOPE_OTHER)
+    p_win = sigmoid(WIN_BASE + slope * (deals.discount_pct - 15))
+    n_lost = rng2.poisson((1 - p_win) / p_win)
+    idx = np.repeat(np.arange(N), n_lost)
+    lost = deals.iloc[idx][["close_date", "rep_id", "segment", "beds", "list_arr", "discount_pct", "competitive"]].copy()
+    lost.insert(0, "deal_id", [f"L-{i:05d}" for i in range(1, len(lost) + 1)])
+    lost.to_csv(OUT / "lost_deals.csv", index=False)
+
     deals.to_csv(OUT / "deals.csv", index=False)
     lines.to_csv(OUT / "deal_lines.csv", index=False)
     renewals.to_csv(OUT / "renewals.csv", index=False)
-    print(f"Wrote {N} deals and {len(lines)} deal lines to {OUT}")
+    print(f"Wrote {N} won deals, {len(lost)} lost deals and {len(lines)} deal lines to {OUT}")
 
 
 if __name__ == "__main__":
