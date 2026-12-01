@@ -14,7 +14,8 @@ def run(script):
 
 
 def summary():
-    return pd.read_csv(ROOT / "results" / "summary.csv").set_index("metric")["value"]
+    s = pd.read_csv(ROOT / "results" / "summary.csv").set_index("metric")["value"]
+    return pd.to_numeric(s, errors="coerce")       # one row is text (the top swing); it becomes NaN here
 
 
 def test_data_is_reproducible():
@@ -63,4 +64,21 @@ def test_readme_numbers_match_results():
         lo, hi = (round(lv.loc[name, c] / 1e4) / 100 for c in ["low_arr", "high_arr"])
         quoted.append(f"| {name} | ${lo:.2f}M | ${hi:.2f}M |")
     for q in quoted:
+        assert q in readme, q
+
+
+def test_second_order_effects_found_and_quoted():
+    s = summary()
+    f = lambda k: float(s[k])
+    # planted: steep win response with a competitor, shallow without
+    assert 8 < f("win_per_10_competitive") < 17
+    assert f("win_per_10_other_low") < 5
+    # net value well below first-order, quarter-end review negative in nearly every run
+    assert f("recommended_thousands") < f("first_order_likely_thousands")
+    assert f("qe_net_thousands") < 0 and f("qe_negative_share") > 0.9
+    assert f("approvals_exempt_thousands") > f("approvals_cap_all_thousands")
+    readme = (ROOT / "README.md").read_text()
+    for q in [f"\\${f('recommended_thousands') / 1e3:.2f}M a year",
+              f"1,567 lost deals", f"{f('win_per_10_competitive'):.1f} points of win rate",
+              f"negative in {f('qe_negative_share') * 100:.1f}% of 10,000 runs"]:
         assert q in readme, q
